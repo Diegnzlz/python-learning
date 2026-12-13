@@ -37,10 +37,10 @@ def guardar_json(datos, ruta_archivo):
         json.dump(datos, archivo, indent=4, ensure_ascii=False)
 
 
-def generar_reporte(validos, rechazados):
-    total_productos = len(validos) + len(rechazados)
-    cantidad_validos = len(validos)
-    cantidad_rechazados = len(rechazados)
+def generar_reporte(productos_validos, productos_rechazados):
+    total_productos = len(productos_validos) + len(productos_rechazados)
+    cantidad_validos = len(productos_validos)
+    cantidad_rechazados = len(productos_rechazados)
     porcentaje_aceptacion = (
         cantidad_validos / total_productos * 100 if total_productos else 0
     )
@@ -48,7 +48,7 @@ def generar_reporte(validos, rechazados):
         cantidad_rechazados / total_productos * 100 if total_productos else 0
     )
     valor_inventario = sum(
-        producto["precio"] * producto["stock"] for producto in validos
+        producto["precio"] * producto["stock"] for producto in productos_validos
     )
 
     return {
@@ -62,12 +62,13 @@ def generar_reporte(validos, rechazados):
 
 
 if __name__ == "__main__":
-    catalogo = leer_catalogo("Clase-05/data/catalogo.csv")
+    catalogo_leido = leer_catalogo("Clase-05/data/catalogo.csv")
 
-    validos, rechazados = procesar_catalogo(catalogo)
+    validos, rechazados = procesar_catalogo(catalogo_leido)
     reporte = generar_reporte(validos, rechazados)
 
-    print(f"Productos leídos: {len(catalogo)}")
+    print(f"Productos leídos: {len(catalogo_leido)}")
+
     print(f"Productos válidos: {len(validos)}")
     print(f"Productos rechazados: {len(rechazados)}")
     print(f"Aceptación: {reporte['porcentaje_aceptacion']:.2f}%")

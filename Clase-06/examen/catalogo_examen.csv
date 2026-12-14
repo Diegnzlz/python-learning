@@ -1,0 +1,11 @@
+nombre,categoria,precio,stock
+Guantes,Protección,12.50,100
+Mascarillas,Protección,5.00,200
+Jeringas,Instrumental,0,50
+Gasas,Curación,4.50,0
+Termómetro,Instrumental,error,15
+Alcohol,Desinfección,-8,30
+Vendas,Curación,3.50,-20
+Bisturí,Instrumental,,10
+Algodón,Curación,2.00,100
+Solución salina,Medicamentos,6.00,40
